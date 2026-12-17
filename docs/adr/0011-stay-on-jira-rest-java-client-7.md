@@ -58,4 +58,6 @@ Chosen option: **1**, because it costs us nothing today and keeps 4.0 installabl
 * **Revisit in September 2027**, when Java 21 support is planned to end. The date alone is not enough: the
   upgrade is safe once `jenkins.baseline` is a core release that no longer runs on Java 21. Then remove the
   pins, upgrade, drop Joda and supersede this record.
+* **The upgrade goes into 5.0, not 4.x.** Our public API returns client types such as `Issue` and `Version`,
+  whose date getters change from Joda to `java.time`. That breaks callers, so it needs a major release.
 * The policy dates are plans and can move, so check the page again before acting on them.
